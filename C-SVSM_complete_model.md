@@ -7,115 +7,109 @@ This document presents the complete formulation of the carbon-aware static volta
 The C-SVSM model is written as
 
 $$
-\min -\phi
-\tag{1}
+\min -\phi \qquad\text{(1)}
 $$
 
 subject to
 
 $$
-\theta_{\mathrm{slack}}=0,
-\tag{2}
+\theta_{\mathrm{slack}}=0 \qquad\text{(2)}
 $$
 
 $$
+\begin{aligned}
 P_{ij}^{i}-P_{ji}^{i}
--\left(V_i^2-V_iV_j\cos\theta_{ij}\right)g_{ij}
-+V_iV_j\sin\theta_{ij}b_{ij}=0,\quad \forall ij\in\mathcal E,
-\tag{3}
+&-\left(V_i^2-V_iV_j\cos\theta_{ij}\right)g_{ij} \\
+&+V_iV_j\sin\theta_{ij}b_{ij}=0,\quad \forall ij\in\mathcal E
+\end{aligned}
+\qquad\text{(3)}
 $$
 
 $$
+\begin{aligned}
 P_{ij}^{j}-P_{ji}^{j}
-+\left(V_j^2-V_jV_i\cos\theta_{ji}\right)g_{ij}
--V_jV_i\sin\theta_{ji}b_{ij}=0,\quad \forall ij\in\mathcal E,
-\tag{4}
+&+\left(V_j^2-V_jV_i\cos\theta_{ji}\right)g_{ij} \\
+&-V_jV_i\sin\theta_{ji}b_{ij}=0,\quad \forall ij\in\mathcal E
+\end{aligned}
+\qquad\text{(4)}
 $$
 
 $$
+\begin{aligned}
 Q_{ij}^{i}
-+V_i^2(b_{ij}+b_{ij0})
--V_iV_j\left(\cos\theta_{ij}b_{ij}-\sin\theta_{ij}g_{ij}\right)=0,\quad \forall ij\in\mathcal E,
-\tag{5}
+&+V_i^2(b_{ij}+b_{ij0}) \\
+&-V_iV_j\left(\cos\theta_{ij}b_{ij}-\sin\theta_{ij}g_{ij}\right)=0,\quad \forall ij\in\mathcal E
+\end{aligned}
+\qquad\text{(5)}
 $$
 
 $$
+\begin{aligned}
 Q_{ij}^{j}
--V_j^2(b_{ij}+b_{ij0})
-+V_jV_i\left(\cos\theta_{ji}b_{ij}-\sin\theta_{ji}g_{ij}\right)=0,\quad \forall ij\in\mathcal E,
-\tag{6}
+&-V_j^2(b_{ij}+b_{ij0}) \\
+&+V_jV_i\left(\cos\theta_{ji}b_{ij}-\sin\theta_{ji}g_{ij}\right)=0,\quad \forall ij\in\mathcal E
+\end{aligned}
+\qquad\text{(6)}
 $$
 
 $$
-P_i^G-P_i^L(1+\phi)
--\sum_{j\in\mathcal N_i}\left(P_{ij}^{i}-P_{ji}^{i}\right)=0,\quad \forall i\in\mathcal N,
-\tag{7}
+P_i^G-P_i^L(1+\phi)-\sum_{j\in\mathcal N_i}\left(P_{ij}^{i}-P_{ji}^{i}\right)=0,\quad \forall i\in\mathcal N \qquad\text{(7)}
 $$
 
 $$
-Q_i^G-Q_i^L(1+\phi)
--\sum_{j\in\mathcal N_i}Q_{ij}^{i}=0,\quad \forall i\in\mathcal N,
-\tag{8}
+Q_i^G-Q_i^L(1+\phi)-\sum_{j\in\mathcal N_i}Q_{ij}^{i}=0,\quad \forall i\in\mathcal N \qquad\text{(8)}
 $$
 
 $$
+\begin{aligned}
 W_i\left(P_i^G+\sum_{j\in\mathcal N_i}P_{ji}^{i}\right)
 -P_i^G w_i^G
--\sum_{j\in\mathcal N_i}P_{ji}^{i}W_j=0,\quad \forall i\in\mathcal N,
-\tag{9}
+-\sum_{j\in\mathcal N_i}P_{ji}^{i}W_j=0,\quad \forall i\in\mathcal N
+\end{aligned}
+\qquad\text{(9)}
 $$
 
 $$
-W_i\le (1+\rho)\bar w_i,\quad \forall i\in\mathcal N,
-\tag{10}
+W_i\le (1+\rho)\bar w_i,\quad \forall i\in\mathcal N \qquad\text{(10)}
 $$
 
 $$
-\underline P_i^G\le P_i^G\le \overline P_i^G,\quad \forall i\in\mathcal N,
-\tag{11}
+\underline P_i^G\le P_i^G\le \overline P_i^G,\quad \forall i\in\mathcal N \qquad\text{(11)}
 $$
 
 $$
-\underline Q_i^G\le Q_i^G\le \overline Q_i^G,\quad \forall i\in\mathcal N,
-\tag{12}
+\underline Q_i^G\le Q_i^G\le \overline Q_i^G,\quad \forall i\in\mathcal N \qquad\text{(12)}
 $$
 
 $$
-\underline V_i\le V_i\le \overline V_i,\quad \forall i\in\mathcal N,
-\tag{13}
+\underline V_i\le V_i\le \overline V_i,\quad \forall i\in\mathcal N \qquad\text{(13)}
 $$
 
 $$
-\underline \theta_i\le \theta_i\le \overline \theta_i,\quad \forall i\in\mathcal N,
-\tag{14}
+\underline \theta_i\le \theta_i\le \overline \theta_i,\quad \forall i\in\mathcal N \qquad\text{(14)}
 $$
 
 $$
 \left(P_{ij}^{i}-P_{ji}^{i}\right)^2+\left(Q_{ij}^{i}\right)^2
-\le \left(\overline S_{ij}\right)^2,\quad \forall ij\in\mathcal E,
-\tag{15}
+\le \left(\overline S_{ij}\right)^2,\quad \forall ij\in\mathcal E \qquad\text{(15)}
 $$
 
 $$
 \left(P_{ij}^{j}-P_{ji}^{j}\right)^2+\left(Q_{ij}^{j}\right)^2
-\le \left(\overline S_{ij}\right)^2,\quad \forall ij\in\mathcal E,
-\tag{16}
+\le \left(\overline S_{ij}\right)^2,\quad \forall ij\in\mathcal E \qquad\text{(16)}
 $$
 
 $$
 P_{ij}^{i}\ge0,\quad P_{ji}^{i}\ge0,\quad
-P_{ij}^{j}\ge0,\quad P_{ji}^{j}\ge0,\quad \forall ij\in\mathcal E,
-\tag{17}
+P_{ij}^{j}\ge0,\quad P_{ji}^{j}\ge0,\quad \forall ij\in\mathcal E \qquad\text{(17)}
 $$
 
 $$
-P_{ij}^{i}P_{ji}^{i}\le0,\quad \forall ij\in\mathcal E,
-\tag{18}
+P_{ij}^{i}P_{ji}^{i}\le0,\quad \forall ij\in\mathcal E \qquad\text{(18)}
 $$
 
 $$
-P_{ij}^{j}P_{ji}^{j}\le0,\quad \forall ij\in\mathcal E.
-\tag{19}
+P_{ij}^{j}P_{ji}^{j}\le0,\quad \forall ij\in\mathcal E \qquad\text{(19)}
 $$
 
 ## Variable and Parameter Explanations
