@@ -212,7 +212,7 @@ in contradiction with (A19). Hence,
 
 and $\mathbf{I}-\mathbf{R}^{C}$ is nonsingular.
 
-Since both $\mathbf{D}$ and $\mathbf{I}-\mathbf{R}^{C}$ are nonsingular, the recursive multiplier relation has the unique solution given by (A6).
+Since both $\mathbf{D}$ and $\mathbf{I}-\mathbf{R}^{C}$ are nonsingular, the recursive multiplier relation has the unique solution given by (A6). $\square$
 
 ---
 
@@ -228,7 +228,7 @@ Since both $\mathbf{D}$ and $\mathbf{I}-\mathbf{R}^{C}$ are nonsingular, the rec
 
 ### Proof
 
-Equation (A19) gives $\rho(\mathbf{R}^{C})<1$, which is the necessary and sufficient condition for convergence of the matrix geometric series in (A24).
+Equation (A19) gives $\rho(\mathbf{R}^{C})<1$, which is the necessary and sufficient condition for convergence of the matrix geometric series in (A24). $\square$
 
 Substituting (A24) into (A6) gives
 
@@ -238,7 +238,7 @@ Substituting (A24) into (A6) gives
 
 <p align="right">(A25)</p>
 
-Equation (A25) shows that the CEF multiplier consists of the effects of binding NCI caps transferred over CEF paths of different lengths. The term with $\ell=0$ represents the local contribution, whereas the terms with $\ell\ge1$ represent contributions transferred through increasingly long power-flow paths.
+Equation (A25) decomposes the CEF multiplier into contributions from active NCI caps transmitted through downstream power-transfer paths. The term with $\ell=0$ represents the local contribution, whereas the terms with $\ell\ge1$ represent contributions transmitted over successively longer paths.
 
 ---
 
